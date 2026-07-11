@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ultimate Free Wedding Planning Suite | Calculators & Tools</title>
+  <meta name="description" content="A free, zero-signup suite of professional wedding planning calculators. Estimate photo counts, calculate vendor tips, optimize photography coverage, and time your speeches.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+    :root { --bg: #F6F2EC; --bg-card: #FFFFFF; --accent: #6B7C5C; --accent-light: #A8BB98; --charcoal: #2C2C2C; --border: #DDD8CE; --shadow-sm: 0 4px 12px rgba(44, 44, 44, 0.08); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--charcoal); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .ws-nav-wrapper { background-color: var(--bg-card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 4px rgba(44,44,44,0.03); }
+    .ws-nav-container { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .ws-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--charcoal); text-decoration: none; z-index: 1002; }
+    .ws-nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+    .ws-nav-links a { font-size: 0.95rem; color: var(--charcoal); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    .ws-nav-links a:hover { color: var(--accent); }
+    .ws-hamburger { display: none; flex-direction: column; justify-content: space-between; width: 28px; height: 21px; background: transparent; border: none; cursor: pointer; z-index: 1002; }
+    .ws-hamburger span { width: 100%; height: 3px; background-color: var(--charcoal); border-radius: 2px; transition: all 0.3s; }
+    .ws-hamburger.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .ws-hamburger.active span:nth-child(2) { opacity: 0; }
+    .ws-hamburger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+    @media (max-width: 768px) {
+      .ws-hamburger { display: flex; }
+      .ws-nav-links { position: fixed; top: 0; right: -100%; height: 100vh; width: 75%; max-width: 320px; background: var(--bg-card); flex-direction: column; justify-content: center; align-items: flex-start; padding: 2rem; gap: 2rem; box-shadow: -4px 0 20px rgba(0,0,0,0.1); transition: right 0.4s; }
+      .ws-nav-links.active { right: 0; }
+      .ws-nav-links a { font-size: 1.25rem; font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+    }
+    main { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .hero { text-align: center; padding: 5rem 1rem 4rem; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem; }
+    .hero p { font-size: clamp(1.1rem, 2.5vw, 1.35rem); max-width: 700px; margin: 0 auto; color: #555; }
+    .hero-cta { display: inline-block; margin-top: 2.5rem; background: var(--accent); color: var(--bg-card); padding: 0.9rem 2.5rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s; box-shadow: 0 4px 12px rgba(107,124,92,0.3); }
+    .hero-cta:hover { background: var(--charcoal); transform: translateY(-2px); }
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; padding: 2rem 0 5rem; }
+    .tool-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; text-decoration: none; color: var(--charcoal); display: flex; flex-direction: column; transition: all 0.3s; position: relative; overflow: hidden; }
+    .tool-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+    .tool-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-sm); border-color: transparent; }
+    .tool-card:hover::before { transform: scaleX(1); }
+    .card-icon { font-size: 3rem; margin-bottom: 1.5rem; }
+    .tool-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; margin-bottom: 0.75rem; }
+    .tool-card p { font-size: 1rem; color: #555; margin-bottom: 2rem; flex-grow: 1; }
+    .card-cta { font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 0.5rem; transition: gap 0.3s; }
+    .tool-card:hover .card-cta { gap: 0.8rem; color: var(--charcoal); }
+    
+    .faq-section { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+    .faq-section h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--charcoal); margin-bottom: 1.5rem; text-align: center; }
+    .faq-item { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 1rem; overflow: hidden; background: var(--bg-card); }
+    .faq-question { width: 100%; background: none; border: none; padding: 1.2rem 1.5rem; text-align: left; font-family: 'Inter', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--charcoal); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .faq-question:hover { background: var(--bg); }
+    .faq-icon { font-size: 1.5rem; color: var(--accent); transition: transform 0.3s ease; }
+    .faq-item.active .faq-icon { transform: rotate(45deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; padding: 0 1.5rem; color: #555; line-height: 1.7; }
+    .faq-item.active .faq-answer { max-height: 300px; padding: 0 1.5rem 1.5rem; }
+
+    footer { text-align: center; padding: 3rem 1.5rem; border-top: 1px solid var(--border); color: #666; font-size: 0.9rem; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Ultimate Free Wedding Planning Suite",
+    "url": "https://yourweddingdomain.com/",
+    "description": "A collection of free, interactive, zero-signup utility tools and calculators to help couples plan their wedding day with precision.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://yourweddingdomain.com/?s={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</head>
+<body>
+  <nav class="ws-nav-wrapper">
+    <div class="ws-nav-container">
+      <a href="index.html" class="ws-logo">Wedding Suite</a>
+      <button class="ws-hamburger" id="wsHamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="ws-nav-links" id="wsNavLinks">
+        <li><a href="date-calculator.html">Timeline & RSVP</a></li>
+        <li><a href="vendor-tip-calculator.html">Vendor Tips</a></li>
+        <li><a href="photography-coverage.html">Photo Coverage</a></li>
+        <li><a href="photo-count-calculator.html">Photo Count</a></li>
+        <li><a href="speech-timer.html">Speech Timer</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main>
+    <section class="hero">
+      <h1>Plan Your Perfect Day with Precision.</h1>
+      <p>Access our free, zero-signup suite of professional wedding planning calculators designed to eliminate guesswork and streamline your entire preparation process.</p>
+      <a href="#tools" class="hero-cta">Explore the Suite</a>
+    </section>
+    <section class="tool-grid" id="tools">
+      <a href="date-calculator.html" class="tool-card"><div class="card-icon">📅</div><h3>Timeline & RSVP Hub</h3><p>Map your exact planning milestones backward from your wedding date and seamlessly track all guest responses.</p><span class="card-cta">Launch Tool &rarr;</span></a>
+      <a href="vendor-tip-calculator.html" class="tool-card"><div class="card-icon">💵</div><h3>Vendor Tip Calculator</h3><p>Instantly calculate gratuity for your photographer, DJ, and caterer based on industry standards and your budget.</p><span class="card-cta">Launch Tool &rarr;</span></a>
+      <a href="photography-coverage.html" class="tool-card"><div class="card-icon">📷</div><h3>Photo Coverage Optimizer</h3><p>Determine the exact hours of photography and videography coverage needed to capture every moment.</p><span class="card-cta">Launch Tool &rarr;</span></a>
+      <a href="photo-count-calculator.html" class="tool-card"><div class="card-icon">🖼️</div><h3>Photo Count Estimator</h3><p>Estimate the exact number of edited final photos you should expect to receive from your photographer.</p><span class="card-cta">Launch Tool &rarr;</span></a>
+      <a href="speech-timer.html" class="tool-card"><div class="card-icon">⏱️</div><h3>Speech Timer & Coach</h3><p>Time your wedding toasts, practice pacing, and ensure your reception speeches remain perfectly on schedule.</p><span class="card-cta">Launch Tool &rarr;</span></a>
+    </section>
+
+    <section class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <button class="faq-question">Is this wedding planning suite really free? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Yes! Every single tool in our suite is 100% free to use. There are no hidden paywalls, premium tiers, or subscription fees. We built this to be a helpful resource for couples.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Do I need to create an account to use the calculators? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>No account is required. You can start using any of our wedding calculators immediately without providing an email address or creating a login.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Is my wedding planning data safe? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Absolutely. All data entered into our tools (like guest names or wedding dates) is stored locally in your browser's storage. It never leaves your device or gets uploaded to a server.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can I use these tools on my mobile phone? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><p>Yes, our tools are fully responsive. Whether you are on a desktop computer, a tablet, or a smartphone, the calculators will adjust perfectly to your screen size.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer><p>&copy; 2024 The Ultimate Free Wedding Planning Suite.</p></footer>
+  <script>
+    const h=document.getElementById('wsHamburger'),n=document.getElementById('wsNavLinks');
+    h.addEventListener('click',()=>{const a=n.classList.toggle('active');h.classList.toggle('active');h.setAttribute('aria-expanded',a);});
+    n.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{if(innerWidth<=768){n.classList.remove('active');h.classList.remove('active');}}));
+    
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('active');
+      });
+    });
+  </script>
+</body>
+</html>
